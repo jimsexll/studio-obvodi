@@ -1,0 +1,34 @@
+name: Обновление версии
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Найти последнюю версию и перезаписать update.json
+        run: |
+          FILE=$(ls studio-obvodi-v*.html 2>/dev/null | sort -V | tail -n 1)
+          VER=$(echo "$FILE" | grep -oP 'v\K[0-9]+(\.[0-9]+)*')
+          cat > update.json <<EOF
+          {
+            "version": "$VER",
+            "url": "https://jimsexll.github.io/studio-obvodi/$FILE"
+          }
+          EOF
+
+      - name: Закоммитить update.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add update.json
+          git diff --cached --quiet || (git commit -m "Автообновление update.json" && git push)
