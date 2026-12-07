@@ -382,7 +382,7 @@ function initApp(){
   if(!eng){hint.style.display='block';return;}
   hint.style.display='none';
   var ctx=cv.getContext('2d');
-  renderStageCore(ctx,stage,{white:white,contourOnly:contour,grid:grid&&stage<=3});
+  eng.renderStageCore(ctx,stage,{white:white,contourOnly:contour,grid:grid&&stage<=3});
  }
  function prepare(){
   if(!srcImg)return;
